@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090B19" />
+  <title>JEWEL STORE — Your Premium MLBB Account Store</title>
+  <link rel="icon" type="image/png" href="assets/logo/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/logo/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-glow"></div>
+    <div class="splash-content">
+      <div class="splash-logo-ring">
+        <img class="brand-art-image" src="assets/logo/jewel-store-logo.jpeg" alt="Logo JEWEL STORE" />
+      </div>
+      <h1 class="splash-title">JEWEL STORE</h1>
+      <p class="splash-tagline">YOUR PREMIUM MLBB ACCOUNT STORE</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH SCREEN ==================== -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card glass-card">
+      <div class="auth-brand">
+        <div class="brand-badge">
+          <img class="brand-art-image" src="assets/logo/jewel-store-logo.jpeg" alt="" />
+        </div>
+        <h2>JEWEL STORE</h2>
+        <p id="auth-subtitle">Masuk untuk mulai berbelanja akun MLBB premium</p>
+      </div>
+
+      <!-- Demo Mode Banner -->
+      <div id="demo-mode-banner" class="demo-banner hidden">
+        <i data-lucide="info"></i>
+        <span>Mode Demo Lokal aktif (Supabase belum dikonfigurasi di <code>config.js</code>)</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <div class="input-wrap">
+            <i data-lucide="mail"></i>
+            <input type="email" id="login-email" placeholder="nama@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <i data-lucide="lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required minlength="6" />
+            <button type="button" class="toggle-pw" data-target="login-password" aria-label="Tampilkan password">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="auth-actions-row">
+          <button type="button" id="btn-show-forgot" class="link-btn">Lupa password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-login-submit">
+          <span>Masuk</span>
+        </button>
+        <p class="auth-switch">
+          Belum punya akun? <button type="button" id="btn-show-register" class="link-btn">Daftar Sekarang</button>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap</label>
+          <div class="input-wrap">
+            <i data-lucide="user"></i>
+            <input type="text" id="reg-name" placeholder="Nama Player" required minlength="2" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <div class="input-wrap">
+            <i data-lucide="mail"></i>
+            <input type="email" id="reg-email" placeholder="nama@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap">
+            <i data-lucide="lock"></i>
+            <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required minlength="6" />
+            <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Tampilkan password">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-register-submit">
+          <span>Daftar Akun</span>
+        </button>
+        <p class="auth-switch">
+          Sudah punya akun? <button type="button" class="link-btn btn-back-login">Masuk</button>
+        </p>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="forgot-email">Email Terdaftar</label>
+          <div class="input-wrap">
+            <i data-lucide="mail"></i>
+            <input type="email" id="forgot-email" placeholder="nama@email.com" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-forgot-submit">
+          <span>Kirim Link Reset</span>
+        </button>
+        <p class="auth-switch">
+          <button type="button" class="link-btn btn-back-login">Kembali ke Login</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="header-logo">
+          <img class="brand-art-image" src="assets/logo/jewel-store-logo.jpeg" alt="" />
+        </div>
+        <div>
+          <span class="header-title">JEWEL STORE</span>
+          <span class="header-sub">MLBB Premium Store</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-notifications" class="icon-btn" aria-label="Notifikasi" aria-expanded="false">
+          <i data-lucide="bell"></i>
+          <span id="notif-badge" class="badge-dot hidden"></span>
+        </button>
+        <div class="header-menu-anchor">
+          <button id="btn-customer-more" class="icon-btn" aria-label="Menu lainnya" aria-haspopup="true" aria-expanded="false">
+            <i data-lucide="ellipsis"></i>
+          </button>
+          <div id="customer-more-menu" class="glass-popover hidden" role="menu" aria-label="Menu cepat">
+            <div class="glass-popover-heading">
+              <span>Akses cepat</span>
+              <span class="popover-sparkle"><i data-lucide="sparkles"></i></span>
+            </div>
+            <button class="glass-menu-item" data-nav="orders" role="menuitem">
+              <i data-lucide="receipt"></i><span>Pesanan saya</span><i data-lucide="chevron-right"></i>
+            </button>
+            <button class="glass-menu-item" data-nav="favorites" role="menuitem">
+              <i data-lucide="heart"></i><span>Akun favorit</span><i data-lucide="chevron-right"></i>
+            </button>
+            <button class="glass-menu-item" data-nav="profile" role="menuitem">
+              <i data-lucide="user-round"></i><span>Profil saya</span><i data-lucide="chevron-right"></i>
+            </button>
+            <button id="btn-customer-menu-support" class="glass-menu-item" role="menuitem">
+              <i data-lucide="headphones"></i><span>Hubungi admin</span><i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- 1. BERANDA (HOME) -->
+      <section id="view-home" class="view active">
+        <!-- Search Bar -->
+        <div class="search-bar-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="home-search-input" placeholder="Cari akun Mythic, Collector, Legend..." />
+        </div>
+
+        <!-- Promo Banner Carousel -->
+        <div id="banner-carousel" class="banner-carousel">
+          <div class="skeleton banner-skeleton"></div>
+        </div>
+
+        <!-- Quick Categories -->
+        <div class="section-header">
+          <h3>Kategori Akun</h3>
+          <button class="link-btn" data-nav="explore">Lihat Semua</button>
+        </div>
+        <div id="home-categories" class="category-pills">
+          <button class="cat-pill active" data-cat="Semua Akun">Semua Akun</button>
+          <button class="cat-pill" data-cat="Mythic">Mythic</button>
+          <button class="cat-pill" data-cat="Mythical Honor">Mythical Honor</button>
+          <button class="cat-pill" data-cat="Mythical Glory">Mythical Glory</button>
+          <button class="cat-pill" data-cat="Mythical Immortal">Mythical Immortal</button>
+          <button class="cat-pill" data-cat="Akun Sultan">Akun Sultan</button>
+        </div>
+
+        <!-- Produk Unggulan -->
+        <div class="section-header">
+          <h3><i data-lucide="flame" class="inline-icon text-purple"></i> Produk Unggulan</h3>
+        </div>
+        <div id="featured-products" class="horizontal-scroll-grid"></div>
+
+        <!-- Produk Terbaru -->
+        <div class="section-header">
+          <h3><i data-lucide="sparkles" class="inline-icon text-blue"></i> Produk Terbaru</h3>
+        </div>
+        <div id="latest-products" class="product-grid"></div>
+
+        <!-- Rekomendasi Produk -->
+        <div class="section-header">
+          <h3>Rekomendasi Untukmu</h3>
+        </div>
+        <div id="recommended-products" class="product-grid"></div>
+
+        <!-- Store Info Card -->
+        <div id="store-info-card" class="store-info-card glass-card">
+          <div class="store-info-head">
+            <i data-lucide="shield-check" class="text-blue"></i>
+            <div>
+              <h4 id="store-info-name">JEWEL STORE</h4>
+              <p id="store-info-service">Layanan Aktif 09:00 - 23:00 WIB • Garansi Anti Hackback 100%</p>
+            </div>
+          </div>
+          <p id="store-info-desc" class="store-info-desc">
+            Marketplace akun Mobile Legends: Bang Bang terpercaya dengan verifikasi ketat dan transaksi aman.
+          </p>
+          <button id="btn-wa-support-home" class="btn btn-outline btn-sm">
+            <i data-lucide="message-circle"></i> Hubungi Admin WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. JELAJAHI (EXPLORE) -->
+      <section id="view-explore" class="view">
+        <div class="search-bar-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="explore-search-input" placeholder="Cari rank, skin, atau nama akun..." />
+        </div>
+
+        <div id="explore-categories" class="category-pills">
+          <button class="cat-pill active" data-cat="Semua Akun">Semua Akun</button>
+          <button class="cat-pill" data-cat="Mythic">Mythic</button>
+          <button class="cat-pill" data-cat="Mythical Honor">Mythical Honor</button>
+          <button class="cat-pill" data-cat="Mythical Glory">Mythical Glory</button>
+          <button class="cat-pill" data-cat="Mythical Immortal">Mythical Immortal</button>
+          <button class="cat-pill" data-cat="Akun Sultan">Akun Sultan</button>
+        </div>
+
+        <div class="filter-bar">
+          <label for="explore-sort"><i data-lucide="sliders-horizontal"></i> Urutkan:</label>
+          <select id="explore-sort" class="select-input">
+            <option value="newest">Produk Terbaru</option>
+            <option value="price_asc">Harga Terendah</option>
+            <option value="price_desc">Harga Tertinggi</option>
+            <option value="skin_desc">Jumlah Skin Terbanyak</option>
+            <option value="rank">Rank Tertinggi</option>
+          </select>
+        </div>
+
+        <div id="explore-products" class="product-grid"></div>
+        <div id="explore-pagination" class="pagination-wrap"></div>
+      </section>
+
+      <!-- 3. FAVORIT -->
+      <section id="view-favorites" class="view">
+        <div class="view-title-bar">
+          <h2>Akun Favorit</h2>
+          <span id="fav-count-badge" class="pill-badge">0</span>
+        </div>
+        <div id="favorites-list" class="product-grid"></div>
+      </section>
+
+      <!-- 4. PESANAN (ORDERS) -->
+      <section id="view-orders" class="view">
+        <div class="view-title-bar">
+          <h2>Riwayat Pesanan</h2>
+        </div>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+      <!-- 5. PROFIL -->
+      <section id="view-profile" class="view">
+        <div class="profile-hero glass-card">
+          <div class="profile-avatar" id="profile-avatar-el">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="profile-meta">
+            <h2 id="profile-name-display">Player</h2>
+            <p id="profile-email-display">player@email.com</p>
+            <span class="role-badge">Member Terverifikasi</span>
+          </div>
+        </div>
+
+        <div class="profile-menu glass-card">
+          <button class="menu-item" id="btn-edit-profile">
+            <i data-lucide="user-pen"></i>
+            <span>Edit Profil</span>
+            <i data-lucide="chevron-right" class="chevron"></i>
+          </button>
+          <button class="menu-item" data-nav="orders">
+            <i data-lucide="shopping-bag"></i>
+            <span>Riwayat Pesanan</span>
+            <i data-lucide="chevron-right" class="chevron"></i>
+          </button>
+          <button class="menu-item" data-nav="favorites">
+            <i data-lucide="heart"></i>
+            <span>Akun Favorit</span>
+            <i data-lucide="chevron-right" class="chevron"></i>
+          </button>
+          <button class="menu-item" id="btn-wa-support-profile">
+            <i data-lucide="headphones"></i>
+            <span>Bantuan & WhatsApp Support</span>
+            <i data-lucide="chevron-right" class="chevron"></i>
+          </button>
+          <button class="menu-item" id="btn-app-settings">
+            <i data-lucide="settings"></i>
+            <span>Pengaturan Aplikasi</span>
+            <i data-lucide="chevron-right" class="chevron"></i>
+          </button>
+          <button class="menu-item text-danger" id="btn-logout">
+            <i data-lucide="log-out"></i>
+            <span>Keluar (Logout)</span>
+          </button>
+        </div>
+
+        <section id="admin-whatsapp-pairing" class="glass-card hidden" style="padding:18px;margin-top:16px;">
+          <h3 style="margin-bottom:8px;">Tautkan Bot WhatsApp</h3>
+          <p style="font-size:12px;color:var(--text-sec);margin-bottom:12px;">
+            Masukkan nomor WhatsApp yang akan dipakai bot. Kode pairing hanya tersedia untuk akun admin aktif.
+          </p>
+          <div class="form-group">
+            <label for="admin-whatsapp-pairing-phone">Nomor WhatsApp (628xxx)</label>
+            <input type="tel" id="admin-whatsapp-pairing-phone" placeholder="628xxxxxxxxxx" />
+          </div>
+          <button type="button" id="btn-admin-request-whatsapp-pairing" class="btn btn-outline">
+            Minta Kode Perangkat Tertaut
+          </button>
+          <div id="admin-whatsapp-pairing-result" class="spec-box hidden" aria-live="polite" style="margin-top:12px;"></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (5 Menus) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <span class="bottom-nav-lens" aria-hidden="true"></span>
+      <button class="nav-item active" data-nav="home" aria-current="page" aria-label="Beranda">
+        <i data-lucide="home"></i>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" data-nav="explore" aria-label="Jelajahi">
+        <i data-lucide="compass"></i>
+        <span>Jelajahi</span>
+      </button>
+      <button class="nav-item" data-nav="favorites" aria-label="Favorit">
+        <i data-lucide="heart"></i>
+        <span>Favorit</span>
+      </button>
+      <button class="nav-item" data-nav="orders" aria-label="Pesanan">
+        <i data-lucide="receipt"></i>
+        <span>Pesanan</span>
+      </button>
+      <button class="nav-item" data-nav="profile" aria-label="Profil">
+        <i data-lucide="user"></i>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="product-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Detail Akun MLBB</h3>
+        <button class="icon-btn" data-close="product-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div id="product-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Checkout & Payment Modal -->
+  <div id="checkout-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="checkout-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Checkout & Pembayaran</h3>
+        <button class="icon-btn" data-close="checkout-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div id="checkout-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notif-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="notif-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Notifikasi</h3>
+        <button class="icon-btn" data-close="notif-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div id="notif-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="edit-profile-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Edit Profil</h3>
+        <button class="icon-btn" data-close="edit-profile-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-profile-form" class="auth-form">
+          <div class="form-group">
+            <label for="edit-full-name">Nama Lengkap</label>
+            <div class="input-wrap">
+              <i data-lucide="user"></i>
+              <input type="text" id="edit-full-name" required minlength="2" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-phone">Nomor WhatsApp</label>
+            <div class="input-wrap">
+              <i data-lucide="phone"></i>
+              <input type="tel" id="edit-phone" placeholder="08123456789" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Simpan Perubahan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-dialog" class="modal hidden" role="alertdialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="confirm-box glass-card">
+      <h4 id="confirm-title">Konfirmasi</h4>
+      <p id="confirm-message">Apakah Anda yakin?</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn btn-outline btn-sm">Batal</button>
+        <button id="confirm-ok" class="btn btn-primary btn-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
